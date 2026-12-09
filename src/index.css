@@ -1,0 +1,219 @@
+
+@import "tailwindcss";
+
+:root {
+  font-family: "Inter", sans-serif;
+  color: #303B3D;
+  background: #F3F5F4;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+a {
+  text-decoration: none;
+}
+
+.hero-section {
+  background: #F3F5F4;
+  isolation: isolate;
+}
+
+/* Oversized hero typography */
+
+.hero-title {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(3.5rem, 8.5vw, 8.5rem);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.045em;
+}
+
+.hero-title-accent {
+  color: #829B94;
+  font-style: italic;
+}
+
+/* Floating product images */
+
+.floating-product {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  width: clamp(130px, 15vw, 220px);
+  animation: gentle-float 6s ease-in-out infinite;
+  transition: filter 0.3s ease;
+}
+
+.product-image {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 18px 14px rgba(48, 59, 61, 0.13));
+  transition: transform 0.4s ease, filter 0.4s ease;
+}
+
+.floating-product:hover .product-image {
+  transform: scale(1.06);
+  filter: drop-shadow(0 22px 18px rgba(48, 59, 61, 0.19));
+}
+
+/* Individual product positions */
+
+.product-decor {
+  top: 17%;
+  left: 7%;
+  width: clamp(140px, 14vw, 205px);
+}
+
+.product-lamp {
+  top: 14%;
+  right: 8%;
+  width: clamp(145px, 15vw, 215px);
+  animation-delay: -1.5s;
+}
+
+.product-figurine {
+  bottom: 8%;
+  left: 5%;
+  width: clamp(135px, 14vw, 200px);
+  animation-delay: -2.5s;
+}
+
+.product-vase{
+  bottom: -2%;
+  left: 20%;
+  width: clamp(135px, 14vw, 200px);
+  animation-delay: -2.5s;
+}
+
+.product-mold {
+  bottom: 8%;
+  right: 6%;
+  width: clamp(125px, 13vw, 185px);
+  animation-delay: -3.5s;
+}
+
+.product-handcraft {
+  bottom: -2%;
+  right: 25%;
+  width: clamp(115px, 12vw, 175px);
+  animation-delay: -2s;
+}
+
+
+/* Floating animation */
+
+@keyframes gentle-float {
+  0%, 100% {
+    translate: 0 0;
+  }
+
+  50% {
+    translate: 0 -12px;
+  }
+}
+
+/* Tablet */
+
+@media (max-width: 1024px) {
+  .floating-product {
+    width: clamp(110px, 16vw, 160px);
+  }
+
+  .product-decor {
+    top: 18%;
+    left: 3%;
+  }
+
+  .product-lamp {
+    top: 17%;
+    right: 3%;
+  }
+
+  .product-figurine {
+    bottom: 9%;
+    left: 3%;
+  }
+
+  .product-mold {
+    bottom: 9%;
+    right: 3%;
+  }
+
+  .product-handcraft {
+    bottom: 7%;
+    right: 28%;
+  }
+}
+
+/* Mobile */
+
+@media (max-width: 767px) {
+  .hero-section {
+    min-height: 850px;
+    padding-top: 130px;
+    padding-bottom: 150px;
+  }
+
+  .hero-content {
+    margin-top: 20px;
+  }
+
+  .hero-title {
+    font-size: clamp(2.8rem, 10vw, 4.5rem);
+    line-height: 1;
+  }
+
+  .floating-product {
+    width: 105px;
+  }
+
+  .product-decor {
+    top: 12%;
+    left: 2%;
+  }
+
+  .product-lamp {
+    top: 12%;
+    right: 2%;
+  }
+
+  .product-figurine {
+    bottom: 10%;
+    left: 2%;
+  }
+
+  .product-mold {
+    bottom: 10%;
+    right: 2%;
+  }
+
+  .product-handcraft {
+    bottom: 4%;
+    right: 37%;
+    width: 90px;
+  }
+}
+
+/* Respect reduced-motion preferences */
+
+@media (prefers-reduced-motion: reduce) {
+  .floating-product {
+    animation: none;
+  }
+}
