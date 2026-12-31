@@ -1,5 +1,5 @@
 
-@import "tailwindcss";
+/* @import "tailwindcss";
 
 :root {
   font-family: "Inter", sans-serif;
@@ -30,11 +30,11 @@ a {
 .hero-section {
   background: #F3F5F4;
   isolation: isolate;
-}
+} */
 
 /* Oversized hero typography */
 
-.hero-title {
+/* .hero-title {
   font-family: "Cormorant Garamond", serif;
   font-size: clamp(3.5rem, 8.5vw, 8.5rem);
   font-weight: 500;
@@ -45,10 +45,10 @@ a {
 .hero-title-accent {
   color: #829B94;
   font-style: italic;
-}
+} */
 
 /* Floating product images */
-
+/* 
 .floating-product {
   position: absolute;
   z-index: 2;
@@ -70,10 +70,10 @@ a {
 .floating-product:hover .product-image {
   transform: scale(1.06);
   filter: drop-shadow(0 22px 18px rgba(48, 59, 61, 0.19));
-}
+} */
 
 /* Individual product positions */
-
+/* 
 .product-decor {
   top: 17%;
   left: 7%;
@@ -114,10 +114,10 @@ a {
   width: clamp(115px, 12vw, 175px);
   animation-delay: -2s;
 }
-
+ */
 
 /* Floating animation */
-
+/* 
 @keyframes gentle-float {
   0%, 100% {
     translate: 0 0;
@@ -126,10 +126,10 @@ a {
   50% {
     translate: 0 -12px;
   }
-}
+} */
 
 /* Tablet */
-
+/* 
 @media (max-width: 1024px) {
   .floating-product {
     width: clamp(110px, 16vw, 160px);
@@ -159,10 +159,10 @@ a {
     bottom: 7%;
     right: 28%;
   }
-}
+} */
 
 /* Mobile */
-
+/* 
 @media (max-width: 767px) {
   .hero-section {
     min-height: 850px;
@@ -208,12 +208,50 @@ a {
     right: 37%;
     width: 90px;
   }
-}
+} */
 
 /* Respect reduced-motion preferences */
 
-@media (prefers-reduced-motion: reduce) {
+/* @media (prefers-reduced-motion: reduce) {
   .floating-product {
     animation: none;
   }
+} */
+
+
+
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F9F8F6;
+  --color-charcoal: #4C4541;
+  --color-olive: #AEAC78;
+  --color-yellow: #EDC92C;
+  --color-amber: #F2C46A;
+}
+
+:root {
+  font-family: "Inter", sans-serif;
+  color: #303B3D;
+  background: #F3F5F4;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  scroll-behavior: smooth;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+}
+
+a {
+  text-decoration: none;
 }
